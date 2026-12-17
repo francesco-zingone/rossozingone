@@ -294,6 +294,10 @@ const schemaOrg = {
       'ad_user_data': 'denied',
       'ad_personalization': 'denied'
     });
+    // Versione del consenso: chi aveva accettato prima di HubSpot (v2) deve scegliere di nuovo
+    if (localStorage.getItem('cookie-consent') === 'accepted' && localStorage.getItem('cookie-consent-v') !== '2') {
+      localStorage.removeItem('cookie-consent');
+    }
     var storedConsent = localStorage.getItem('cookie-consent');
     if (storedConsent === 'accepted') {
       gtag('consent', 'update', {

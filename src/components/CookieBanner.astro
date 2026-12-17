@@ -5,7 +5,7 @@
   <div class="cookie-inner">
     <div class="cookie-text">
       <h3 class="cookie-title">Cookie</h3>
-      <p>Questo sito utilizza cookie tecnici e, con il tuo consenso, cookie di analisi (Google Analytics e Microsoft Clarity) per migliorare la tua esperienza. Puoi accettare o rifiutare, e cambiare idea in ogni momento da «Preferenze cookie» in fondo alla pagina. Per maggiori informazioni consulta la <a href="/legal/cookie-policy/">cookie policy</a>.</p>
+      <p>Questo sito utilizza cookie tecnici e, con il tuo consenso, cookie di analisi: Google Analytics e Microsoft Clarity per capire come viene usato il sito, HubSpot per sapere quali aziende lo visitano. Puoi accettare o rifiutare, e cambiare idea in ogni momento da «Preferenze cookie» in fondo alla pagina. Per maggiori informazioni consulta la <a href="/legal/cookie-policy/">cookie policy</a>.</p>
     </div>
     <div class="cookie-actions">
       <button class="cookie-btn cookie-btn-reject" id="cookie-reject">Rifiuta</button>
@@ -125,7 +125,7 @@
       var host = location.hostname.replace(/^www\./, '');
       document.cookie.split(';').forEach(function(c) {
         var name = c.split('=')[0].trim();
-        if (/^(_ga|_ga_.+|_clck|_clsk)$/.test(name)) {
+        if (/^(_ga|_ga_.+|_clck|_clsk|__hstc|hubspotutk|__hssc|__hssrc)$/.test(name)) {
           ['', '; domain=' + host, '; domain=.' + host].forEach(function(d) {
             document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
           });
@@ -149,11 +149,12 @@
       acceptBtn.addEventListener('click', function() {
         var alreadyAccepted = localStorage.getItem('cookie-consent') === 'accepted';
         localStorage.setItem('cookie-consent', 'accepted');
+        localStorage.setItem('cookie-consent-v', '2');
         gtag('consent', 'update', {
           'analytics_storage': 'granted'
         });
         // Evento per GTM: attiva subito i tag che richiedono analytics_storage
-        // (es. Microsoft Clarity) nella stessa pagina in cui l'utente accetta.
+        // (Microsoft Clarity, HubSpot) nella stessa pagina in cui l'utente accetta.
         if (!alreadyAccepted) {
           window.dataLayer.push({ event: 'cookie_consent_granted' });
         }
