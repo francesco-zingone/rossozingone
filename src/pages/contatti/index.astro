@@ -5,7 +5,7 @@ import { siteConfig } from '../../config';
 
 <BaseLayout
   title="Contatti — Prenota una Discovery Session"
-  description="Contatta Francesco Zingone per una Discovery Session. Due ore di assessment strutturato, nessun impegno. info@rossozingone.it — +39 333 647 2122 — Pesaro."
+  description="Contatta Francesco Zingone per una Discovery Session: 30 minuti, nessun impegno e nessun costo. info@rossozingone.it — +39 333 647 2122 — Pesaro."
   breadcrumbs={[{ name: "Contatti", href: "/contatti/" }]}
 >
 
@@ -339,6 +339,11 @@ import { siteConfig } from '../../config';
       });
 
       if (response.ok) {
+        // Avviso per Google Tag Manager: solo dopo un invio riuscito, senza dati personali.
+        const w = window as any;
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ event: 'contact_form_submit' });
+
         feedback.textContent = 'Messaggio inviato. Ti rispondo entro 24 ore.';
         feedback.className = 'form-feedback success';
         feedback.style.display = 'block';
