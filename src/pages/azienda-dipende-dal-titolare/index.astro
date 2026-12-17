@@ -1,0 +1,302 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ctaHref } from '../../config';
+
+const faq = [
+  {
+    question: "Come si rende un'azienda autonoma dal titolare?",
+    answer: "Una decisione alla volta. Scrivi fin dove gli altri possono arrivare da soli e controlla dopo, non prima. Quando smettono di chiamarti per quella, passi alla successiva.",
+  },
+  {
+    question: "Quanto tempo serve?",
+    answer: "La prima regola la scrivi in una settimana. Il resto dipende da quante volte riesci a non riprenderti la decisione.",
+  },
+  {
+    question: "Quanto vale un'azienda che dipende dal titolare?",
+    answer: "Di solito meno di una uguale che va avanti da sola: chi compra mette in conto che una parte dei clienti se ne vada con te. Quanto meno, lo dice una perizia.",
+  },
+];
+
+// Nello schema la domanda deve reggersi da sola, fuori dalla pagina
+const faqSchema = faq.map((f) =>
+  f.question === "Quanto tempo serve?"
+    ? { ...f, question: "Quanto tempo serve per rendere un'azienda autonoma dal titolare?" }
+    : f
+);
+---
+
+<BaseLayout
+  title="Azienda che dipende dal titolare: come delegare"
+  description="Se non rispondi tu, si fermano prezzi, consegne e reclami? Tre segnali per riconoscerlo, quanto ti costa e la prima decisione da lasciare."
+  ogImage="/og-azienda-dipende-dal-titolare.png"
+  breadcrumbs={[{ name: 'Azienda che dipende dal titolare', href: '/azienda-dipende-dal-titolare/' }]}
+  faqSchema={faqSchema}
+  articleSchema={{
+    headline: 'Azienda che dipende dal titolare: la prova di una settimana',
+    description: "Come riconoscere un'azienda che dipende dal titolare, quanto costa e come delegare la prima decisione senza perdere il controllo.",
+    datePublished: '2026-12-17T12:00:00+01:00',
+    image: '/og-azienda-dipende-dal-titolare.png',
+  }}
+>
+
+  <section class="apertura">
+    <div class="container apertura-griglia">
+      <div>
+        <h1>Azienda che dipende dal titolare: la prova di una settimana</h1>
+        <p class="attacco">Lunedì, 9:14. Ventitré chiamate perse. Non hai fatto nulla: era quella la prova.</p>
+      </div>
+      <div class="schermo" aria-hidden="true">
+        <span class="giorno">Lunedì</span>
+        <span class="ora">9:14</span>
+        <span class="avviso">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" /></svg>
+          23 chiamate perse
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <article class="corpo">
+    <div class="container">
+      <div class="colonna">
+        <p class="sintesi">Un'azienda dipende dal titolare quando, se lui non risponde, le decisioni di tutti i giorni si fermano. Succede anche ad aziende sane, che crescono. Spesso le ha fatte crescere proprio il titolare, decidendo tutto lui.</p>
+
+        <h2>Come riconosci un'azienda che dipende dal titolare</h2>
+      </div>
+
+      <ul class="segnali">
+        <li><strong>Prezzi</strong> Un preventivo resta fermo due giorni per uno sconto del 3%.</li>
+        <li><strong>Consegne</strong> Due urgenze lo stesso pomeriggio, e nessuno dice quale parte prima.</li>
+        <li><strong>Clienti</strong> Quello storico protesta e vuole parlare solo con te.</li>
+      </ul>
+
+      <div class="colonna">
+        <p>E in ferie ci vai, ma con il telefono.</p>
+        <p>Se spegnerlo per una settimana ti sembra troppo, tienilo acceso e segna ogni domanda che ti arriva. Accanto scrivi se serviva proprio la tua risposta. Venerdì rileggi la lista.</p>
+
+        <h2>Perché il titolare diventa il collo di bottiglia</h2>
+        <p>Il commerciale ti chiama prima di concedere uno sconto e tu pensi che gli manchi l'iniziativa. Ma c'è scritto da qualche parte fin dove può arrivare? Se il limite sta solo nella tua testa, chiamarti è la cosa più prudente che possa fare.</p>
+
+        <h2>Quanto ti costa</h2>
+        <p><strong>Le tue giornate.</strong> Passano a rispondere. Le scelte che puoi fare solo tu restano per la sera.</p>
+        <p><strong>Le persone brave.</strong> Chi sa decidere vuole poterlo fare. Se da te non può, prima o poi va altrove.</p>
+        <p><strong>Il giorno che vuoi smettere.</strong> Chi compra la tua azienda, o <a href="/servizi/passaggio-generazionale/">la riceve da te</a>, si chiede se va avanti senza di te. Se le risposte sono tutte nella tua testa, escono dalla porta insieme a te.</p>
+
+        <h2>Come delegare senza perdere il controllo</h2>
+        <p>Parti da una decisione sola: quella che torna più spesso nella tua lista. Per uno sconto, per esempio:</p>
+        <ul class="fasce">
+          <li><strong>Fino al 5%</strong> <span>Decidi tu</span></li>
+          <li><strong>Dal 5 al 10%</strong> <span>Decidi tu e me lo dici</span></li>
+          <li><strong>Oltre il 10%</strong> <span>Prima mi chiami</span></li>
+        </ul>
+        <p>I numeri sono un esempio, i tuoi li conosci tu. Scriverli richiede dieci minuti.</p>
+        <p>Il difficile viene la prima volta che qualcuno decide diversamente da te. Se ti riprendi la decisione, il lunedì dopo le chiamate sono di nuovo ventitré.</p>
+
+        <h2>Domande frequenti</h2>
+        {faq.map((f) => (
+          <Fragment>
+            <h3>{f.question}</h3>
+            <p>{f.answer}</p>
+          </Fragment>
+        ))}
+      </div>
+    </div>
+  </article>
+
+  <section class="chiusura">
+    <div class="container">
+      <div class="chiusura-griglia">
+        <div>
+          <h2>Dove entro io</h2>
+          <p>Lavoro dentro la tua azienda <a href="/servizi/fractional-cmo-ceo/">da uno a tre giorni a settimana</a>. Con te e con i tuoi sposto le decisioni, una alla volta, dalla tua testa a chi può prenderle. Ho finito quando non servo più nemmeno io.</p>
+        </div>
+        <div class="invito">
+          <p class="invito-titolo">Parliamone mezz'ora. Porta la lista.</p>
+          <a href={ctaHref} class="btn btn-primary">Prenota la mezz'ora</a>
+          <p class="invito-nota">Gratis, 30 minuti.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  /* ─── APERTURA: riprende la card LinkedIn ─── */
+  .apertura {
+    background: var(--color-rosso);
+    color: var(--color-bianco);
+    padding-block: clamp(3rem, 7vw, 6rem);
+  }
+
+  .apertura-griglia {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .apertura h1 {
+    color: var(--color-bianco);
+    font-size: clamp(2.125rem, 4.8vw, 3.5rem);
+    line-height: 1.08;
+    text-wrap: balance;
+    margin-bottom: 1.5rem;
+  }
+
+  .attacco {
+    font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+    line-height: 1.5;
+    max-width: 34ch;
+  }
+
+  .schermo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.5rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 28px;
+    background: var(--color-rosso-dark);
+  }
+
+  .giorno { font-size: 1.25rem; }
+
+  .ora {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 12vw, 8rem);
+    line-height: 1.05;
+    margin-bottom: 1.25rem;
+  }
+
+  .avviso {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--color-crema);
+    color: var(--color-navy);
+    font-weight: 600;
+    padding: 0.75rem 1.25rem;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+
+  .avviso svg { color: var(--color-rosso); }
+
+  @media (min-width: 900px) {
+    .apertura-griglia { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 4rem; }
+  }
+
+  /* ─── CORPO ─── */
+  .corpo { padding-block: clamp(3rem, 6vw, 5rem); background: var(--color-bianco); }
+
+  .colonna { max-width: 720px; margin-inline: auto; }
+
+  .sintesi {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--color-navy);
+  }
+
+  .colonna h2 {
+    font-size: clamp(1.625rem, 3.4vw, 2.25rem);
+    margin: 3.5rem 0 1rem;
+    text-wrap: balance;
+  }
+
+  .colonna h3 {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 1.75rem 0 0.375rem;
+  }
+
+  .colonna p { margin-bottom: 1rem; }
+
+  .colonna strong, .segnali strong { color: var(--color-navy); font-weight: 600; }
+
+  .colonna a, .chiusura-griglia p a {
+    color: var(--color-rosso);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .colonna a:hover, .chiusura-griglia p a:hover { color: var(--color-navy); }
+
+  .segnali {
+    display: grid;
+    gap: 1rem;
+    max-width: 960px;
+    margin: 1.5rem auto 2rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .segnali li {
+    background: var(--color-crema);
+    border-radius: 6px;
+    padding: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .segnali strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.5rem;
+    margin-bottom: 0.375rem;
+  }
+
+  @media (min-width: 768px) {
+    .segnali { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .fasce {
+    list-style: none;
+    margin: 1.5rem 0;
+    padding: 0;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .fasce li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 1rem;
+    padding: 1.125rem 1.25rem;
+    background: #f1e3de;
+  }
+
+  .fasce li:nth-child(2) { background: #dfaaa3; }
+  .fasce li:nth-child(3) { background: var(--color-rosso); color: var(--color-bianco); }
+  .fasce li:nth-child(3) strong { color: var(--color-bianco); }
+  .fasce li:nth-child(2) span { color: var(--color-navy); }
+
+  /* ─── CHIUSURA ─── */
+  .chiusura { background: var(--color-crema); padding-block: clamp(3rem, 6vw, 5rem); }
+
+  .chiusura-griglia {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+    max-width: 960px;
+    margin-inline: auto;
+  }
+
+  .chiusura h2 { font-size: clamp(1.625rem, 3.4vw, 2.25rem); margin-bottom: 1rem; }
+
+  .invito-titolo {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+    line-height: 1.2;
+    color: var(--color-navy);
+    margin-bottom: 1.25rem;
+  }
+
+  .invito-nota { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--color-testo-secondario); }
+
+  @media (min-width: 900px) {
+    .chiusura-griglia { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 4rem; }
+  }
+</style>
