@@ -284,26 +284,32 @@ const schemaOrg = {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <!-- Google Consent Mode v2 — Default denied -->
+  <!-- Consenso. Analytics attivo da subito e disattivabile; pubblicità sempre spenta;
+       Clarity e HubSpot solo dopo il consenso (evento cookie_consent_granted, sotto) -->
   <script is:inline>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      'analytics_storage': 'denied',
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied'
-    });
-    // Versione del consenso: chi aveva accettato prima di HubSpot (v2) deve scegliere di nuovo
-    if (localStorage.getItem('cookie-consent') === 'accepted' && localStorage.getItem('cookie-consent-v') !== '2') {
-      localStorage.removeItem('cookie-consent');
-    }
-    var storedConsent = localStorage.getItem('cookie-consent');
-    if (storedConsent === 'accepted') {
-      gtag('consent', 'update', {
-        'analytics_storage': 'granted'
+    (function() {
+      function leggi(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function scrivi(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+      // Passaggio alle regole nuove (v3): chi aveva rifiutato resta senza Analytics;
+      // chi aveva accettato prima che ci fosse HubSpot (v2) deve scegliere di nuovo.
+      if (leggi('cookie-consent-v') !== '3') {
+        var c = leggi('cookie-consent');
+        if (c === 'rejected') scrivi('ga-optout', '1');
+        if (c === 'accepted' && leggi('cookie-consent-v') !== '2') scrivi('cookie-consent', null);
+        if (leggi('cookie-consent')) scrivi('cookie-consent-v', '3');
+      }
+      var gaSpento = leggi('ga-optout') === '1';
+      if (gaSpento) window['ga-disable-G-4M5GQNZ60L'] = true;
+      gtag('consent', 'default', {
+        'analytics_storage': gaSpento ? 'denied' : 'granted',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied'
       });
-    }
+      window.__extraConsentito = leggi('cookie-consent') === 'accepted';
+    })();
   </script>
 
   <!-- Google Tag Manager -->
@@ -313,6 +319,10 @@ const schemaOrg = {
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-PD5M62N');</script>
   <!-- End Google Tag Manager -->
+  <script is:inline>
+    // Clarity e HubSpot: in Tag Manager partono solo con questo evento
+    if (window.__extraConsentito) dataLayer.push({ event: 'cookie_consent_granted' });
+  </script>
 
   <title>{pageTitle}</title>
   <meta name="description" content={description} />

@@ -28,10 +28,11 @@ import { siteConfig } from '../../../config';
 
         <h3>Cookie tecnici (non richiedono consenso)</h3>
         <p>Questo sito è un sito statico e non utilizza cookie tecnici propri per il funzionamento. Non vengono utilizzati cookie di sessione o di autenticazione.</p>
-        <p><strong>cookie-consent</strong> — Cookie tecnico (localStorage) utilizzato per memorizzare la scelta dell'utente relativa al banner cookie. Non contiene dati personali. Durata: permanente fino a cancellazione manuale.</p>
+        <p><strong>cookie-consent</strong>, <strong>ga-optout</strong>, <strong>cookie-consent-v</strong> — Valori tecnici salvati nel browser (localStorage) per ricordare le scelte dell'utente sul banner e su Google Analytics. Non contengono dati personali. Durata: fino a cancellazione manuale.</p>
 
-        <h3>Cookie di analisi (richiedono consenso)</h3>
-        <p>I seguenti cookie vengono installati solo dopo il consenso esplicito dell'utente tramite il banner cookie presente sul sito. Se l'utente rifiuta, nessun cookie di analisi viene installato.</p>
+        <h3>Statistiche delle visite: Google Analytics (attivo da subito, disattivabile)</h3>
+        <p>Google Analytics è attivo dal primo accesso, senza consenso preventivo, perché è configurato in modo da poter essere assimilato ai cookie tecnici secondo le Linee guida del Garante per la protezione dei dati personali del 10 giugno 2021: produce solo statistiche aggregate, riguarda solo questo sito, non conserva gli indirizzi IP dei visitatori dell'Unione Europea, non è collegato a Google Ads o ad altri servizi pubblicitari, i dati non vengono condivisi con Google per altri scopi e non viene usato alcun identificativo dell'utente. Le funzioni pubblicitarie restano sempre spente.</p>
+        <p>L'utente può spegnere Google Analytics in qualsiasi momento da «Preferenze cookie» in fondo a ogni pagina: da quel momento le statistiche non vengono più raccolte e i relativi cookie vengono cancellati.</p>
 
         <table class="cookie-table">
           <thead>
@@ -55,6 +56,22 @@ import { siteConfig } from '../../../config';
               <td>Mantiene lo stato della sessione di navigazione</td>
               <td>2 anni</td>
             </tr>
+          </tbody>
+        </table>
+
+        <h3>Uso delle pagine e aziende in visita: Microsoft Clarity e HubSpot (richiedono consenso)</h3>
+        <p>I seguenti cookie vengono installati solo dopo il consenso dell'utente, con «Accetta» o dalle preferenze. Se l'utente rifiuta o chiude il banner con la X, non vengono installati.</p>
+
+        <table class="cookie-table">
+          <thead>
+            <tr>
+              <th>Cookie</th>
+              <th>Fornitore</th>
+              <th>Finalità</th>
+              <th>Durata</th>
+            </tr>
+          </thead>
+          <tbody>
             <tr>
               <td>_clck</td>
               <td>Microsoft Clarity</td>
@@ -95,10 +112,10 @@ import { siteConfig } from '../../../config';
         </table>
 
         <h3>Google Tag Manager</h3>
-        <p>Il sito utilizza Google Tag Manager per gestire l'attivazione dei cookie di analisi. Google Tag Manager non installa cookie propri e non raccoglie dati personali direttamente. Gestisce l'attivazione di Google Analytics, Microsoft Clarity e HubSpot in base al consenso espresso dall'utente.</p>
+        <p>Il sito utilizza Google Tag Manager per gestire l'attivazione degli strumenti di misura. Google Tag Manager non installa cookie propri e non raccoglie dati personali direttamente. Attiva Google Analytics salvo che l'utente lo abbia spento, e Microsoft Clarity e HubSpot solo dopo il consenso.</p>
 
         <h3>Microsoft Clarity</h3>
-        <p>Il sito utilizza Microsoft Clarity, fornito agli utenti dell'Unione Europea da Microsoft Ireland Operations Limited, per capire come i visitatori usano le pagine attraverso mappe di calore e registrazioni delle sessioni associate a un identificativo pseudonimo (clic, scorrimento, movimenti del cursore). Clarity viene attivato solo dopo il consenso ai cookie di analisi. I contenuti inseriti nei campi dei moduli e gli altri testi sensibili vengono mascherati e non sono registrati.</p>
+        <p>Il sito utilizza Microsoft Clarity, fornito agli utenti dell'Unione Europea da Microsoft Ireland Operations Limited, per capire come i visitatori usano le pagine attraverso mappe di calore e registrazioni delle sessioni associate a un identificativo pseudonimo (clic, scorrimento, movimenti del cursore). Clarity viene attivato solo dopo il consenso. I contenuti inseriti nei campi dei moduli e gli altri testi sensibili vengono mascherati e non sono registrati.</p>
         <p>Oltre ai cookie indicati in tabella, Clarity può impostare cookie di terza parte sui domini Microsoft (ad esempio CLID, MUID, SM, MR e ANONCHK). Servono a riconoscere lo stesso browser su siti diversi che usano Clarity; il cookie MUID è utilizzato da Microsoft anche per finalità pubblicitarie e operative sui propri servizi. I dati possono essere trasferiti negli Stati Uniti: Microsoft Ireland Operations Limited li trasferisce a Microsoft Corporation sulla base di Clausole Contrattuali Standard, e Microsoft aderisce inoltre all'EU-U.S. Data Privacy Framework. Informativa: <a href="https://privacy.microsoft.com/it-it/privacystatement" target="_blank" rel="noopener noreferrer">privacy.microsoft.com/it-it/privacystatement</a> — elenco dei cookie: <a href="https://learn.microsoft.com/it-it/clarity/clarity-cookies" target="_blank" rel="noopener noreferrer">learn.microsoft.com/clarity/clarity-cookies</a></p>
 
         <h3>HubSpot</h3>
@@ -110,7 +127,7 @@ import { siteConfig } from '../../../config';
         <p><strong>Vercel</strong> — Il sito è ospitato su Vercel, che potrebbe raccogliere dati anonimi di navigazione per finalità statistiche. Informativa: <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">vercel.com/legal/privacy-policy</a></p>
 
         <h2>Google Consent Mode v2</h2>
-        <p>Questo sito implementa Google Consent Mode v2 per rispettare le preferenze dell'utente. Quando l'utente rifiuta i cookie di analisi, Google Analytics non raccoglie né trasmette alcun dato identificativo e Microsoft Clarity e HubSpot non vengono attivati. L'utente può modificare la scelta in qualsiasi momento dal link «Preferenze cookie» in fondo a ogni pagina; in caso di revoca, i cookie di analisi impostati sul dominio del sito vengono cancellati.</p>
+        <p>Questo sito implementa Google Consent Mode v2. Le funzioni pubblicitarie di Google (ad_storage, ad_user_data, ad_personalization) restano sempre negate. La misura statistica (analytics_storage) è attiva dal primo accesso e viene negata se l'utente spegne Google Analytics dalle preferenze. Microsoft Clarity e HubSpot non sono gestiti da Consent Mode: partono solo dopo il consenso. L'utente può modificare le scelte in qualsiasi momento da «Preferenze cookie» in fondo a ogni pagina; quando spegne uno strumento, i relativi cookie impostati sul dominio del sito vengono cancellati.</p>
 
         <h2>Come gestire i cookie</h2>
         <p>L'utente può gestire le preferenze relative ai cookie direttamente all'interno del proprio browser, impedendone l'installazione da parte di terzi. Tramite le preferenze del browser è inoltre possibile eliminare i cookie installati in passato.</p>

@@ -1,15 +1,21 @@
 ---
 ---
 
-<div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Consenso cookie">
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Preferenze cookie">
   <div class="cookie-inner">
+    <button type="button" class="cookie-close" id="cookie-close" aria-label="Chiudi: Clarity e HubSpot restano spenti">&times;</button>
     <div class="cookie-text">
       <h3 class="cookie-title">Cookie</h3>
-      <p>Questo sito utilizza cookie tecnici e, con il tuo consenso, cookie di analisi: Google Analytics e Microsoft Clarity per capire come viene usato il sito, HubSpot per sapere quali aziende lo visitano. Puoi accettare o rifiutare, e cambiare idea in ogni momento da «Preferenze cookie» in fondo alla pagina. Per maggiori informazioni consulta la <a href="/legal/cookie-policy/">cookie policy</a>.</p>
+      <p>Usiamo cookie tecnici, anche per statistiche aggregate sulle visite. Con il tuo consenso usiamo anche Microsoft Clarity, che registra come vengono usate le pagine, e HubSpot, che ci dice da quali aziende arrivano le visite. Se rifiuti o chiudi con la X, Clarity e HubSpot restano spenti. <button type="button" class="cookie-link-btn" id="cookie-open-prefs">Scegli voce per voce</button>. Dettagli nella <a href="/legal/cookie-policy/">cookie policy</a>.</p>
+      <div class="cookie-prefs" id="cookie-prefs" hidden>
+        <label class="cookie-pref"><input type="checkbox" id="cookie-pref-ga" /><span><strong>Statistiche delle visite</strong> (Google Analytics). Attivo da subito, solo statistiche aggregate.</span></label>
+        <label class="cookie-pref"><input type="checkbox" id="cookie-pref-extra" /><span><strong>Uso delle pagine e aziende in visita</strong> (Microsoft Clarity e HubSpot). Solo con il tuo consenso.</span></label>
+        <button type="button" class="cookie-btn cookie-btn-save" id="cookie-save">Salva le scelte</button>
+      </div>
     </div>
     <div class="cookie-actions">
-      <button class="cookie-btn cookie-btn-reject" id="cookie-reject">Rifiuta</button>
-      <button class="cookie-btn cookie-btn-accept" id="cookie-accept">Accetto</button>
+      <button type="button" class="cookie-btn cookie-btn-reject" id="cookie-reject">Rifiuta</button>
+      <button type="button" class="cookie-btn cookie-btn-accept" id="cookie-accept">Accetta</button>
     </div>
   </div>
 </div>
@@ -91,88 +97,183 @@
     white-space: nowrap;
   }
 
-  .cookie-btn-reject {
-    background: transparent;
-    color: var(--color-testo-secondario);
-    border: 1px solid var(--color-bordo);
+  /* Rifiuta e Accetta identici: stesse dimensioni, enfasi e colori (linee guida Garante 10/6/2021) */
+  .cookie-btn-reject,
+  .cookie-btn-accept,
+  .cookie-btn-save {
+    background: var(--color-navy);
+    color: var(--color-bianco);
+    border: 1px solid var(--color-navy);
+    min-width: 7.5rem;
   }
 
-  .cookie-btn-reject:hover {
-    border-color: var(--color-navy);
+  .cookie-btn-reject:hover,
+  .cookie-btn-accept:hover,
+  .cookie-btn-save:hover {
+    background: var(--color-rosso);
+    border-color: var(--color-rosso);
+  }
+
+  .cookie-inner {
+    position: relative;
+  }
+
+  /* X ben visibile, in alto a destra, con la stessa evidenza dei pulsanti */
+  .cookie-close {
+    position: absolute;
+    top: -0.75rem;
+    right: -0.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-navy);
+    color: var(--color-bianco);
+    border: 1px solid var(--color-navy);
+    border-radius: 4px;
+    font-size: 1.375rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .cookie-close:hover {
+    background: var(--color-rosso);
+    border-color: var(--color-rosso);
+  }
+
+  .cookie-text {
+    padding-right: 2.5rem;
+  }
+
+  .cookie-link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: var(--color-rosso);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .cookie-prefs {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .cookie-prefs[hidden] {
+    display: none;
+  }
+
+  .cookie-pref {
+    display: flex;
+    gap: 0.625rem;
+    align-items: flex-start;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-testo-secondario);
+    cursor: pointer;
+  }
+
+  .cookie-pref input {
+    margin-top: 0.2rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--color-navy);
+    flex-shrink: 0;
+  }
+
+  .cookie-pref strong {
     color: var(--color-navy);
   }
 
-  .cookie-btn-accept {
-    background: var(--color-navy);
-    color: var(--color-bianco);
-  }
-
-  .cookie-btn-accept:hover {
-    background: var(--color-rosso);
+  .cookie-btn-save {
+    justify-self: start;
   }
 </style>
 
 <script is:inline>
   (function() {
+    // Chiavi salvate nel browser del visitatore:
+    //  cookie-consent   'accepted' | 'rejected'  -> Clarity e HubSpot
+    //  ga-optout        '1' se ha spento Google Analytics
+    //  cookie-consent-v versione delle regole (3 = Analytics attivo da subito)
+    var GA_ID = 'G-4M5GQNZ60L';
+    var VERSIONE = '3';
     var banner = document.getElementById('cookie-banner');
-    var acceptBtn = document.getElementById('cookie-accept');
-    var rejectBtn = document.getElementById('cookie-reject');
-    var storedConsent = localStorage.getItem('cookie-consent');
+    var prefs = document.getElementById('cookie-prefs');
+    var prefGa = document.getElementById('cookie-pref-ga');
+    var prefExtra = document.getElementById('cookie-pref-extra');
     window.dataLayer = window.dataLayer || [];
     function gtag(){window.dataLayer.push(arguments);}
+    function leggi(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function scrivi(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
 
-    function deleteAnalyticsCookies() {
+    function cancellaCookie(regola) {
       var host = location.hostname.replace(/^www\./, '');
       document.cookie.split(';').forEach(function(c) {
         var name = c.split('=')[0].trim();
-        if (/^(_ga|_ga_.+|_clck|_clsk|__hstc|hubspotutk|__hssc|__hssrc)$/.test(name)) {
+        if (regola.test(name)) {
           ['', '; domain=' + host, '; domain=.' + host].forEach(function(d) {
             document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
           });
         }
       });
     }
+    var COOKIE_GA = /^(_ga|_ga_.+)$/;
+    var COOKIE_EXTRA = /^(_clck|_clsk|__hstc|hubspotutk|__hssc|__hssrc)$/;
+
+    function mostra(conPreferenze) {
+      if (!banner) return;
+      if (prefGa) prefGa.checked = leggi('ga-optout') !== '1';
+      if (prefExtra) prefExtra.checked = leggi('cookie-consent') === 'accepted';
+      if (prefs) prefs.hidden = !conPreferenze;
+      banner.classList.add('visible');
+    }
+    function nascondi() { if (banner) banner.classList.remove('visible'); }
+
+    // Applica una scelta: ga = Analytics acceso?, extra = Clarity e HubSpot accesi?
+    function applica(ga, extra) {
+      var gaPrima = leggi('ga-optout') !== '1';
+      var extraPrima = leggi('cookie-consent') === 'accepted';
+      scrivi('ga-optout', ga ? null : '1');
+      scrivi('cookie-consent', extra ? 'accepted' : 'rejected');
+      scrivi('cookie-consent-v', VERSIONE);
+      nascondi();
+      if (!ga) {
+        window['ga-disable-' + GA_ID] = true;
+        gtag('consent', 'update', { 'analytics_storage': 'denied' });
+        cancellaCookie(COOKIE_GA);
+      }
+      if (!extra) cancellaCookie(COOKIE_EXTRA);
+      // Spegnere qualcosa che era acceso, o riaccendere Analytics, richiede di ricaricare la pagina
+      if ((gaPrima && !ga) || (extraPrima && !extra) || (!gaPrima && ga)) { location.reload(); return; }
+      // Clarity e HubSpot partono subito, nella stessa pagina
+      if (extra && !extraPrima) window.dataLayer.push({ event: 'cookie_consent_granted' });
+    }
 
     document.querySelectorAll('[data-cookie-prefs]').forEach(function(el) {
-      el.addEventListener('click', function() {
-        if (banner) banner.classList.add('visible');
-      });
+      el.addEventListener('click', function() { mostra(true); });
+    });
+    var apri = document.getElementById('cookie-open-prefs');
+    if (apri) apri.addEventListener('click', function() { if (prefs) { prefs.hidden = !prefs.hidden; } });
+
+    var accetta = document.getElementById('cookie-accept');
+    if (accetta) accetta.addEventListener('click', function() { applica(true, true); });
+
+    // Rifiuta e la X: Clarity e HubSpot spenti, Analytics resta com'era
+    function rifiuta() { applica(leggi('ga-optout') !== '1', false); }
+    var rifiutaBtn = document.getElementById('cookie-reject');
+    if (rifiutaBtn) rifiutaBtn.addEventListener('click', rifiuta);
+    var chiudi = document.getElementById('cookie-close');
+    if (chiudi) chiudi.addEventListener('click', rifiuta);
+
+    var salva = document.getElementById('cookie-save');
+    if (salva) salva.addEventListener('click', function() {
+      applica(prefGa ? prefGa.checked : true, prefExtra ? prefExtra.checked : false);
     });
 
-    if (!storedConsent) {
-      setTimeout(function() {
-        if (banner) banner.classList.add('visible');
-      }, 1000);
-    }
-
-    if (acceptBtn) {
-      acceptBtn.addEventListener('click', function() {
-        var alreadyAccepted = localStorage.getItem('cookie-consent') === 'accepted';
-        localStorage.setItem('cookie-consent', 'accepted');
-        localStorage.setItem('cookie-consent-v', '2');
-        gtag('consent', 'update', {
-          'analytics_storage': 'granted'
-        });
-        // Evento per GTM: attiva subito i tag che richiedono analytics_storage
-        // (Microsoft Clarity, HubSpot) nella stessa pagina in cui l'utente accetta.
-        if (!alreadyAccepted) {
-          window.dataLayer.push({ event: 'cookie_consent_granted' });
-        }
-        if (banner) banner.classList.remove('visible');
-      });
-    }
-
-    if (rejectBtn) {
-      rejectBtn.addEventListener('click', function() {
-        var wasAccepted = localStorage.getItem('cookie-consent') === 'accepted';
-        localStorage.setItem('cookie-consent', 'rejected');
-        gtag('consent', 'update', {
-          'analytics_storage': 'denied'
-        });
-        deleteAnalyticsCookies();
-        if (banner) banner.classList.remove('visible');
-        if (wasAccepted) location.reload();
-      });
-    }
+    if (!leggi('cookie-consent')) setTimeout(function() { mostra(false); }, 1000);
   })();
 </script>
