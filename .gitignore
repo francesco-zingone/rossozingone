@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# stato IndexNow (pagine già inviate)
+.indexnow-state.json
