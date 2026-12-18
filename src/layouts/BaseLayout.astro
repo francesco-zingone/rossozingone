@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import { siteConfig } from '../config';
 import '../styles/global.css';
 import CookieBanner from '../components/CookieBanner.astro';
+import AvvisoVisite from '../components/AvvisoVisite.astro';
 import AiChat from "../components/AiChat.astro";
 
 interface Props {
@@ -406,6 +407,7 @@ const schemaOrg = {
     document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
   </script>
   <CookieBanner />
+  <AvvisoVisite />
   <AiChat />
   
 

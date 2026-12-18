@@ -343,6 +343,7 @@ import { siteConfig } from '../../config';
         const w = window as any;
         w.dataLayer = w.dataLayer || [];
         w.dataLayer.push({ event: 'contact_form_submit' });
+        if (typeof w.rzAzione === 'function') w.rzAzione('modulo');
 
         feedback.textContent = 'Messaggio inviato. Ti rispondo entro 24 ore.';
         feedback.className = 'form-feedback success';

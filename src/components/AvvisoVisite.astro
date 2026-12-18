@@ -1,0 +1,68 @@
+---
+// Avviso via mail a ogni visita di una persona (servizio rz-visite su Cloudflare).
+// Nessun cookie: il browser invia solo pagina, provenienza, tempo e azioni.
+// Luogo e rete vengono aggiunti dal servizio solo se il visitatore ha accettato i cookie.
+// Per escludere le proprie visite: aprire una volta il sito con ?io=1 (annullare con ?io=0).
+const ENDPOINT = 'https://rz-visite.plain-paper-93b1.workers.dev/e';
+---
+{ENDPOINT && (
+<script is:inline define:vars={{ EP: ENDPOINT }}>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('io') === '1') localStorage.setItem('rz-io', '1');
+    if (q.get('io') === '0') localStorage.removeItem('rz-io');
+    if (localStorage.getItem('rz-io') === '1') return;
+  } catch (e) {}
+  if (navigator.webdriver) return;
+
+  var avviata = false, visibileDa = document.visibilityState === 'visible' ? Date.now() : 0, accumulato = 0, timer;
+
+  function consenso() { try { return localStorage.getItem('cookie-consent') === 'accepted'; } catch (e) { return false; } }
+  function invia(o) {
+    o.p = location.pathname + (o.t === 'pv' ? location.search : '');
+    o.c = consenso();
+    var b = JSON.stringify(o);
+    try { if (navigator.sendBeacon && navigator.sendBeacon(EP, b)) return; } catch (e) {}
+    try { fetch(EP, { method: 'POST', body: b, keepalive: true }); } catch (e) {}
+  }
+  function avvia() {
+    if (avviata) return;
+    avviata = true;
+    clearTimeout(timer);
+    invia({ t: 'pv', r: document.referrer || '' });
+  }
+  function tempo() { return Math.round((accumulato + (visibileDa ? Date.now() - visibileDa : 0)) / 1000); }
+
+  // Una persona resta sulla pagina almeno 3 secondi o la tocca: i bot di solito no.
+  if (visibileDa) timer = setTimeout(avvia, 3000);
+  ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+    addEventListener(ev, avvia, { once: true, passive: true });
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') {
+      if (visibileDa) { accumulato += Date.now() - visibileDa; visibileDa = 0; }
+      clearTimeout(timer);
+      if (avviata) invia({ t: 'leave', d: tempo() });
+    } else {
+      visibileDa = Date.now();
+      if (!avviata) timer = setTimeout(avvia, 3000);
+    }
+  });
+  addEventListener('pagehide', function () { if (avviata) invia({ t: 'leave', d: tempo() }); });
+
+  function azione(nome) { avvia(); invia({ t: 'azione', a: nome }); }
+  window.rzAzione = azione;
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (/tidycal\.com/.test(h)) azione('calendario');
+    else if (/wa\.me|whatsapp\.com/.test(h)) azione('whatsapp');
+    else if (/^tel:/.test(h)) azione('telefono');
+    else if (/^mailto:/.test(h)) azione('email');
+  }, true);
+})();
+</script>
+)}

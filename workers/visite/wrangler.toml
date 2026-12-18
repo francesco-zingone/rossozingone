@@ -1,0 +1,23 @@
+# Avviso via mail a ogni visita di una persona sul sito.
+# Una mail per visita, 30 minuti dopo l'ultima pagina, con il percorso completo.
+name = "rz-visite"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ORIGINI = "https://rossozingone.it,https://www.rossozingone.it"
+MINUTI_FINE_VISITA = "30"
+
+[[durable_objects.bindings]]
+name = "VISITA"
+class_name = "Visita"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Visita"]
+
+# Valori impostati a parte con `npx wrangler secret put NOME` (mai scritti qui):
+#   RESEND_API_KEY  chiave Resend con permesso di solo invio
+#   SALE            testo casuale che rende irriconoscibile l'impronta della visita
+#   DESTINATARIO    indirizzo che riceve gli avvisi
+#   MITTENTE        mittente su un dominio verificato in Resend, es. Visite sito <nome@dominio>
