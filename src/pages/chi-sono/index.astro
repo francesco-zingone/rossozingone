@@ -37,6 +37,7 @@ const certificazioni = [
       <div class="chi-grid">
         <div class="chi-content fade-in">
           <h1 class="chi-title">28 anni dentro le PMI italiane.<br /><span class="chi-accent">Marketing, direzione, ora anche AI.</span></h1>
+          <img src="/francesco-zingone.jpg" alt="Francesco Zingone — Fractional Executive AI-integrated" class="chi-photo chi-photo-mobile" />
 
           <div class="chi-bio">
             <p>Mi chiamo Francesco Zingone. Dal 1998 lavoro con imprenditori di piccole e medie imprese italiane &mdash; prima come consulente di marketing e comunicazione digitale, oggi come <strong>Fractional Executive AI-integrated</strong>.</p>
@@ -54,7 +55,7 @@ const certificazioni = [
         </div>
 
         <div class="chi-aside fade-in fade-in-delay-1">
-          <img src="/francesco-zingone.jpg" alt="Francesco Zingone — Fractional Executive AI-integrated" class="chi-photo" />
+          <img src="/francesco-zingone.jpg" alt="Francesco Zingone — Fractional Executive AI-integrated" class="chi-photo chi-photo-desktop" />
 
           <div class="chi-quick">
             <div class="quick-item">
@@ -290,6 +291,26 @@ const certificazioni = [
     object-fit: cover;
     border-radius: 6px;
     margin-bottom: 2rem;
+  }
+
+  /* Telefono e tablet: foto subito dopo il titolo, più bassa; su computer resta nella colonna a destra */
+  .chi-photo-mobile {
+    max-height: 320px;
+    object-position: 50% 25%;
+  }
+
+  .chi-photo-desktop {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .chi-photo-mobile {
+      display: none;
+    }
+
+    .chi-photo-desktop {
+      display: block;
+    }
   }
 
   .chi-quick {
