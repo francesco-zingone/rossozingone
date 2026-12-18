@@ -250,7 +250,12 @@
       // Spegnere qualcosa che era acceso, o riaccendere Analytics, richiede di ricaricare la pagina
       if ((gaPrima && !ga) || (extraPrima && !extra) || (!gaPrima && ga)) { location.reload(); return; }
       // Clarity e HubSpot partono subito, nella stessa pagina
-      if (extra && !extraPrima) window.dataLayer.push({ event: 'cookie_consent_granted' });
+      if (extra && !extraPrima) {
+        // Segnale di consenso per Clarity (senza, conta ogni pagina come una visita nuova)
+        window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
+        window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+        window.dataLayer.push({ event: 'cookie_consent_granted' });
+      }
     }
 
     document.querySelectorAll('[data-cookie-prefs]').forEach(function(el) {

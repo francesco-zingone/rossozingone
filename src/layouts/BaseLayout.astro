@@ -309,6 +309,12 @@ const schemaOrg = {
         'ad_personalization': 'denied'
       });
       window.__extraConsentito = leggi('cookie-consent') === 'accepted';
+      // Clarity vuole un segnale di consenso esplicito per i visitatori europei,
+      // altrimenti conta ogni pagina come una visita nuova. Lo mettiamo in coda prima che si carichi.
+      if (window.__extraConsentito) {
+        window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
+        window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+      }
     })();
   </script>
 
